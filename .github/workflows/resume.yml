@@ -39,4 +39,11 @@ jobs:
           else
             git commit -m "resume: rebuild cv.pdf"
             git push
+            echo "pdf_changed=true" >> "$GITHUB_ENV"
           fi
+
+      - name: Trigger Pages deploy
+        if: env.pdf_changed == 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run "Deploy to GitHub Pages" --ref master -R ${{ github.repository }}
