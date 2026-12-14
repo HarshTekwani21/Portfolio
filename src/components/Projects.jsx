@@ -1,5 +1,6 @@
-import { motion } from 'framer-motion'
-import { HiArrowUpRight } from 'react-icons/hi2'
+import { useState, useEffect } from 'react'
+import { motion, AnimatePresence } from 'framer-motion'
+import { HiArrowUpRight, HiChevronLeft, HiChevronRight, HiXMark } from 'react-icons/hi2'
 import { VscGithub } from 'react-icons/vsc'
 
 const applied = [
@@ -287,6 +288,135 @@ function ClientCard({ p, i }) {
   )
 }
 
+const PAGE_SIZE = 6
+
+function Group({ title, items, CardComp, modalTitle, headerExtra }) {
+  const [page, setPage] = useState(0)
+  const [open, setOpen] = useState(false)
+  const totalPages = Math.max(1, Math.ceil(items.length / PAGE_SIZE))
+  const safePage = Math.min(page, totalPages - 1)
+  const visible = items.slice(safePage * PAGE_SIZE, safePage * PAGE_SIZE + PAGE_SIZE)
+  const paginated = items.length > PAGE_SIZE
+
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e) => { if (e.key === 'Escape') setOpen(false) }
+    window.addEventListener('keydown', onKey)
+    const prevOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+    return () => {
+      window.removeEventListener('keydown', onKey)
+      document.body.style.overflow = prevOverflow
+    }
+  }, [open])
+
+  return (
+    <div className="mb-12 last:mb-0">
+      <div className="flex flex-wrap items-center justify-between gap-3 mb-5">
+        <div className="flex items-baseline gap-3 min-w-0">
+          <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted-2)]">
+            {title}
+          </h3>
+          <span className="text-xs text-[var(--muted)]">{items.length} projects</span>
+        </div>
+        <div className="flex items-center gap-3 flex-wrap">
+          {headerExtra}
+          {paginated && (
+            <div className="flex items-center gap-1.5 text-[var(--muted)]">
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.max(0, p - 1))}
+                disabled={safePage === 0}
+                aria-label="Previous page"
+                className="icon-btn !w-8 !h-8 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[var(--surface)] disabled:hover:border-[var(--line)]"
+              >
+                <HiChevronLeft className="w-4 h-4" />
+              </button>
+              <span className="mono text-[11px] tabular-nums min-w-[36px] text-center">
+                {safePage + 1}/{totalPages}
+              </span>
+              <button
+                type="button"
+                onClick={() => setPage((p) => Math.min(totalPages - 1, p + 1))}
+                disabled={safePage >= totalPages - 1}
+                aria-label="Next page"
+                className="icon-btn !w-8 !h-8 disabled:opacity-35 disabled:cursor-not-allowed disabled:hover:bg-[var(--surface)] disabled:hover:border-[var(--line)]"
+              >
+                <HiChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
+          <button
+            type="button"
+            onClick={() => setOpen(true)}
+            className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition-colors"
+          >
+            Show all
+            <HiArrowUpRight className="w-3 h-3" />
+          </button>
+        </div>
+      </div>
+
+      <AnimatePresence mode="wait">
+        <motion.div
+          key={safePage}
+          initial={{ opacity: 0, y: 8 }}
+          animate={{ opacity: 1, y: 0 }}
+          exit={{ opacity: 0, y: -8 }}
+          transition={{ duration: 0.25, ease }}
+          className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4"
+        >
+          {visible.map((p, i) => <CardComp key={p.id} p={p} i={i} />)}
+        </motion.div>
+      </AnimatePresence>
+
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.2 }}
+            onClick={() => setOpen(false)}
+            className="fixed inset-0 z-[100] flex items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-sm"
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.98 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 24, scale: 0.98 }}
+              transition={{ duration: 0.3, ease }}
+              onClick={(e) => e.stopPropagation()}
+              className="relative w-full max-w-6xl max-h-[88vh] rounded-2xl bg-[var(--bg)] border border-[var(--line-strong)] shadow-2xl flex flex-col overflow-hidden"
+            >
+              <div className="flex items-center justify-between gap-4 px-5 sm:px-6 py-4 border-b border-[var(--line)] bg-[var(--surface)]/60 backdrop-blur">
+                <div className="min-w-0">
+                  <h3 className="font-display text-base sm:text-lg font-semibold text-[var(--text)] truncate">
+                    {modalTitle || title}
+                  </h3>
+                  <p className="text-xs text-[var(--muted)] mt-0.5">{items.length} projects</p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => setOpen(false)}
+                  className="icon-btn shrink-0"
+                  aria-label="Close"
+                >
+                  <HiXMark className="w-4 h-4" />
+                </button>
+              </div>
+              <div className="overflow-y-auto p-4 sm:p-6">
+                <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+                  {items.map((p, i) => <CardComp key={p.id} p={p} i={i} />)}
+                </div>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </div>
+  )
+}
+
 export default function Projects() {
   return (
     <section id="work" className="py-12 sm:py-16 scroll-mt-20 border-t border-[var(--line)]">
@@ -319,59 +449,37 @@ export default function Projects() {
           </a>
         </motion.div>
 
-        <div className="mb-12">
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
-            <div className="flex items-baseline gap-3">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted-2)]">
-                Client engagements at Tagbin
-              </h3>
-              <span className="text-xs text-[var(--muted)]">{client.length} projects</span>
-            </div>
-            <p className="text-xs text-[var(--muted)] max-w-md">
-              Deployed work for government, education and utilities. Code is client-owned.
-            </p>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {client.map((p, i) => <ClientCard key={p.id} p={p} i={i} />)}
-          </div>
-        </div>
+        <Group
+          title="Client engagements at Tagbin"
+          modalTitle="All client engagements at Tagbin"
+          items={client}
+          CardComp={ClientCard}
+        />
 
-        <div className="mb-12">
-          <div className="flex items-baseline justify-between gap-4 mb-5">
-            <div className="flex items-baseline gap-3">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted-2)]">
-                Applied systems
-              </h3>
-              <span className="text-xs text-[var(--muted)]">{applied.length} projects</span>
-            </div>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {applied.map((p, i) => <Card key={p.id} p={p} i={i} />)}
-          </div>
-        </div>
+        <Group
+          title="Applied systems"
+          modalTitle="All applied systems"
+          items={applied}
+          CardComp={Card}
+        />
 
-        <div>
-          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
-            <div className="flex items-baseline gap-3">
-              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted-2)]">
-                Research & reproductions
-              </h3>
-              <span className="text-xs text-[var(--muted)]">{research.length} projects</span>
-            </div>
+        <Group
+          title="Research & reproductions"
+          modalTitle="All research & reproductions"
+          items={research}
+          CardComp={Card}
+          headerExtra={
             <a
               href="https://github.com/HarshTekwani21/git-projects-new"
               target="_blank"
               rel="noreferrer"
-              className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors link-underline"
+              className="inline-flex items-center gap-1.5 text-xs text-[var(--muted)] hover:text-[var(--text)] transition-colors"
             >
               Collection overview
-              <HiArrowUpRight className="w-3.5 h-3.5" />
+              <HiArrowUpRight className="w-3 h-3" />
             </a>
-          </div>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
-            {research.map((p, i) => <Card key={p.id} p={p} i={i} />)}
-          </div>
-        </div>
+          }
+        />
       </div>
     </section>
   )
