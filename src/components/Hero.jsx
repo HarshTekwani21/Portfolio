@@ -13,7 +13,6 @@ const socials = [
 const stats = [
   { v: '8', k: 'Client projects' },
   { v: '16+', k: 'Open-source repos' },
-  { v: '3', k: 'Paper repros' },
 ]
 
 const ease = [0.22, 1, 0.36, 1]
@@ -179,10 +178,10 @@ export default function Hero() {
               <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-4">
                 By the numbers
               </p>
-              <div className="grid grid-cols-3 gap-4">
+              <div className="grid grid-cols-2 gap-4">
                 {stats.map((s) => (
                   <div key={s.k}>
-                    <p className="font-display text-2xl sm:text-3xl font-semibold tracking-tight text-[var(--text)]">
+                    <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)]">
                       {s.v}
                     </p>
                     <p className="text-[11px] text-[var(--muted)] mt-1 leading-snug">{s.k}</p>
