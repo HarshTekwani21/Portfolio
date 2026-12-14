@@ -94,7 +94,7 @@
 %------- SUMMARY
 \section*{Summary}
 \small
-AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, and Text-to-SQL solutions for public and private sector clients at Tagbin. Skilled across GenAI (Gemini, LangChain, HuggingFace), retrieval (FAISS, RAG), fine-tuning (LoRA, PyTorch), and backend engineering (FastAPI, Groq, Ollama). Shipped production AI for the Ministry of Culture (MGMD), CBSE, Ladakh Tourism, MoDoNER / IndiaAI, and MPMKVVCL.
+AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, and Text-to-SQL solutions for public and private sector clients at Tagbin. Skilled across GenAI (Gemini, LangChain, HuggingFace, Groq, Ollama), retrieval (RAG, FAISS), fine-tuning (LoRA, PyTorch, Transformers), computer vision (Google Vision, OpenCV), and backend engineering (FastAPI, Django, Docker). Shipped production AI for the Ministry of Culture (MGMD), CBSE, Ladakh Tourism, MoDoNER / IndiaAI, and MPMKVVCL --- comfortable owning projects end-to-end from paper-level experimentation through deployment.
 \vspace{-6pt}
 
 %------- EXPERIENCE
@@ -122,14 +122,16 @@ AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, an
     {Network Engineer Trainee}{Orbit Techsol India Pvt Ltd}
     {Jan 2025 -- May 2025}{Delhi}
     \resumeItemListStart
-      \resumeItem{Hands-on experience with routing and switching across enterprise networking setups.}
+      \resumeItem{Hands-on experience configuring and troubleshooting routing and switching across enterprise networking setups.}
+      \resumeItem{Supported deployment and basic security configuration of networking equipment on client sites.}
     \resumeItemListEnd
 
   \resumeSubheading
     {AI/ML Apprentice}{Sequantix Pvt Ltd}
     {Jun 2024 -- Sep 2024}{Remote}
     \resumeItemListStart
-      \resumeItem{Worked on AI solutions across multiple projects; built an OCR engine and an agentic pipeline.}
+      \resumeItem{Delivered AI components across multiple client projects --- built an OCR engine for structured document extraction and an agentic pipeline for task automation.}
+      \resumeItem{Prototyped end-to-end workflows combining data preprocessing, model inference, and output formatting for downstream consumption.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -159,56 +161,64 @@ AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, an
   \resumeProjectHeading
     {\textbf{MoDoNER / IndiaAI DPR Analyser} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ Govt of India} \hspace{2pt} $|$ \hspace{2pt} LLM, Document AI}{}
     \resumeItemListStart
-      \resumeItem{LLM pipeline that extracts, summarises, and cross-checks Detailed Project Reports for faster review of North-Eastern region development proposals.}
+      \resumeItem{Built an LLM pipeline that extracts, summarises, and cross-checks Detailed Project Reports to accelerate government review of North-Eastern region development proposals.}
+      \resumeItem{Designed structured prompting and section-aware chunking so reviewers see consistent, side-by-side comparisons across submissions.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{CBSE AI Art Kiosk \& Magic Mirror} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ CBSE} \hspace{2pt} $|$ \hspace{2pt} Generative AI, Computer Vision, Kiosk}{}
     \resumeItemListStart
-      \resumeItem{Shipped two interactive edu-tech installations: a prompt-to-image AI art kiosk and a real-time ``magic mirror'' that stylises the visitor's reflection with AI effects for CBSE events.}
+      \resumeItem{Shipped two interactive edu-tech installations for CBSE events: a prompt-to-image AI art kiosk and a real-time ``magic mirror'' that stylises the visitor's reflection with AI effects.}
+      \resumeItem{Optimised the kiosk experience for continuous public use --- low-latency generation, safe-prompt filtering, and resilient restart behaviour across all-day activations.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{Ladakh Tourism Chatbot} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ Ladakh Tourism} \hspace{2pt} $|$ \hspace{2pt} LLM, RAG}{}
     \resumeItemListStart
-      \resumeItem{Multilingual conversational assistant grounded in official tourism information --- helps travellers plan itineraries and surface practical travel knowledge.}
+      \resumeItem{Multilingual conversational assistant grounded in official tourism information --- helps travellers plan itineraries, discover destinations, and surface practical travel knowledge.}
+      \resumeItem{Implemented retrieval over curated tourism content with answer grounding to minimise hallucination on factual queries.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{MPMKVVCL Analytical Dashboards \& Reports} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ MPMKVVCL} \hspace{2pt} $|$ \hspace{2pt} Analytics}{}
     \resumeItemListStart
-      \resumeItem{Operational dashboards and scheduled reports on consumption, outages, and distribution performance for a Madhya Pradesh state electricity distribution utility.}
+      \resumeItem{Operational dashboards and scheduled reports covering consumption, outages, and distribution performance for a Madhya Pradesh state electricity distribution utility.}
+      \resumeItem{Modelled the data pipeline from raw utility inputs through aggregated KPIs consumed by both leadership reports and operational screens.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{TaskBotIX --- Multi-Agent Document Platform} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, Groq, Ollama, LangChain}{}
     \resumeItemListStart
-      \resumeItem{Create and manage document-grounded AI agents with multi-user authentication, per-user agent workspaces, and a FastAPI backend --- Groq for hosted inference, Ollama for private local models.}
+      \resumeItem{Create and manage document-grounded AI agents with multi-user authentication and per-user agent workspaces on a FastAPI backend.}
+      \resumeItem{Supports both Groq for fast hosted inference and Ollama for private on-device models, letting users choose the right trade-off per workload.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{AI ART Nano} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, Gemini, LLM}{}
     \resumeItemListStart
-      \resumeItem{Kids-friendly three-word art generator: CSV-constrained word selection, LLM-crafted sentence, and Gemini image generation served through FastAPI with a single-file UI.}
+      \resumeItem{Kids-friendly three-word art generator: CSV-constrained word selection, LLM-crafted sentence construction, and Gemini image generation served through FastAPI with a single-file UI.}
+      \resumeItem{Constrained prompts to a vetted vocabulary so outputs remain age-appropriate without relying on post-hoc moderation.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{AgentForge --- Multi-Agent Task System} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} Python, Agents}{}
     \resumeItemListStart
-      \resumeItem{Planner / Researcher / Executor / Reviewer agent architecture with sandboxed tools and an offline rule-based backend for deterministic agent loops.}
+      \resumeItem{Planner / Researcher / Executor / Reviewer architecture with sandboxed tools, giving tasks a clear flow from planning through review.}
+      \resumeItem{Offline rule-based backend enables fully deterministic agent loops --- usable for CI, demos, and unit tests without live LLM calls.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{TinyLM \& LoRA Forge} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} PyTorch, GPT, LoRA}{}
     \resumeItemListStart
       \resumeItem{Trained a character-level GPT language model from scratch in PyTorch on CPU --- full training loop, perplexity evaluation, and checkpoint-based generation.}
-      \resumeItem{Implemented hand-rolled parameter-efficient (LoRA) fine-tuning of a tiny GPT with base-vs-tuned evaluation and mergeable adapters.}
+      \resumeItem{Implemented hand-rolled parameter-efficient (LoRA) fine-tuning of a tiny GPT with base-vs-tuned evaluation and mergeable adapters for a deeper intuition of modern fine-tuning.}
     \resumeItemListEnd
 
   \resumeProjectHeading
     {\textbf{OCR Microservice} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, OCR, Docker}{}
     \resumeItemListStart
-      \resumeItem{High-performance OCR service extracting text from images and PDFs with multi-language support --- clean REST API with structured JSON output, Docker-ready.}
+      \resumeItem{High-performance OCR service extracting text from images and PDFs with multi-language support --- clean REST API with structured JSON output.}
+      \resumeItem{Packaged as a Docker image with a minimal runtime footprint so it can be dropped into any ingestion pipeline as a sidecar.}
     \resumeItemListEnd
 
 \resumeSubHeadingListEnd
@@ -217,7 +227,7 @@ AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, an
 \section{Education}
   \resumeSubHeadingListStart
     \resumeSubheading
-      {Master's of Computer Application (CGPA: 7.63)}{2023 -- 2025}
+      {Master of Computer Application (CGPA: 7.79)}{2023 -- 2025}
       {Manav Rachna International Institute of Research and Studies}{}
     \resumeSubheading
       {Bachelor of Computer Application (73.07\%)}{2020 -- 2023}
