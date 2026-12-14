@@ -1,17 +1,31 @@
 import { useState, useEffect, useRef } from 'react'
 import { motion } from 'framer-motion'
+import { HiOutlineAcademicCap } from 'react-icons/hi'
+import { HiOutlineBolt, HiOutlineCpuChip, HiOutlineBeaker } from 'react-icons/hi2'
 
 const stats = [
-  { value: 2, suffix: '+', label: 'Years of experience' },
-  { value: 10, suffix: '+', label: 'AI projects shipped' },
+  { value: 2, suffix: '+', label: 'Years' },
+  { value: 16, suffix: '+', label: 'Projects' },
   { value: 15, suffix: '+', label: 'Technologies' },
   { value: 4, suffix: '', label: 'Companies' },
 ]
 
-const focus = [
-  { k: 'Role', v: 'AI / ML Engineer at Tagbin' },
-  { k: 'Focus', v: 'Agentic systems · Finetuning · RAG' },
-  { k: 'Education', v: 'Master of Computer Applications (MCA)' },
+const now = [
+  {
+    icon: <HiOutlineCpuChip className="w-4 h-4" />,
+    title: 'Agentic Text-to-SQL',
+    desc: 'Building agents that translate natural language into trusted SQL for client dashboards.',
+  },
+  {
+    icon: <HiOutlineBeaker className="w-4 h-4" />,
+    title: 'OCR engine tuning',
+    desc: 'Improving accuracy and throughput of production OCR for structured documents.',
+  },
+  {
+    icon: <HiOutlineBolt className="w-4 h-4" />,
+    title: 'Paper reproductions',
+    desc: 'Rebuilding LoRA, ReAct and Transformer attention from scratch to deepen intuition.',
+  },
 ]
 
 const ease = [0.22, 1, 0.36, 1]
@@ -48,70 +62,140 @@ function Counter({ end, duration = 1.4 }) {
   return <span ref={ref}>{count}</span>
 }
 
+function useGlowTrack() {
+  return (e) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+  }
+}
+
 export default function About() {
+  const onMove = useGlowTrack()
   return (
     <section id="about" className="py-20 sm:py-28 scroll-mt-20 border-t border-[var(--line)]">
       <div className="container-x">
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.6, ease }}
-          className="mb-14 max-w-2xl"
+          className="mb-12 max-w-2xl"
         >
           <p className="eyebrow mb-4">About</p>
           <h2 className="section-title mb-5">
             Engineering intelligence into production software.
           </h2>
           <p className="section-lead">
-            AI/ML Engineer at Tagbin, delivering agentic and Text-to-SQL systems and
-            improving OCR engines for public and private sector clients. Previously
-            automated enterprise workflows with RPA — integrating Python with Blue
-            Prism — and built OCR engines and agentic pipelines earlier in my career.
-            An MCA graduate who ships production AI end to end: from finetuning and
-            RAG pipelines to FastAPI services in deployment.
+            I'm an AI/ML engineer who ships end-to-end — comfortable from paper reproduction
+            to fine-tuning to deploying FastAPI services. Earlier I automated enterprise
+            workflows with Blue Prism and Python; today I build agents and retrieval
+            pipelines at Tagbin.
           </p>
         </motion.div>
 
-        <div className="grid lg:grid-cols-[1fr_1.1fr] gap-8 items-start">
+        <div className="bento grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3 sm:gap-4">
+          {/* Bio / role card */}
           <motion.div
-            initial={{ opacity: 0, y: 20 }}
+            onMouseMove={onMove}
+            initial={{ opacity: 0, y: 14 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-80px' }}
-            transition={{ duration: 0.6, ease }}
-            className="tile p-7 sm:p-8"
+            transition={{ duration: 0.5, ease }}
+            className="bento-card md:col-span-6 lg:col-span-7 soft-grad-bg"
           >
-            <p className="text-xs uppercase tracking-[0.16em] text-[var(--muted)] mb-5">
-              Current snapshot
-            </p>
-            <dl className="space-y-5">
-              {focus.map((f) => (
-                <div key={f.k} className="flex flex-col sm:flex-row sm:items-start sm:justify-between gap-1 sm:gap-6 pb-4 border-b border-[var(--line)] last:border-0 last:pb-0">
-                  <dt className="text-sm text-[var(--muted)] shrink-0">{f.k}</dt>
-                  <dd className="text-sm sm:text-right text-[var(--text)] font-medium max-w-sm">{f.v}</dd>
+            <div className="bento-card-inner h-full flex flex-col justify-between gap-7">
+              <div>
+                <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-3">
+                  Role today
+                </p>
+                <h3 className="font-display text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-[var(--text)] mb-3">
+                  AI / ML Engineer at <span className="text-[var(--accent-text)]">Tagbin</span>
+                </h3>
+                <p className="text-[14.5px] text-[var(--muted-2)] leading-relaxed">
+                  Delivering agentic and Text-to-SQL systems and improving OCR engines for
+                  public and private sector clients. Previously built OCR engines and
+                  agentic pipelines as an apprentice, and automated enterprise workflows
+                  with Blue Prism + Python.
+                </p>
+              </div>
+
+              <div className="grid grid-cols-2 gap-5 sm:gap-6 pt-6 border-t border-[var(--line)]">
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-2">
+                    Focus
+                  </p>
+                  <p className="text-sm text-[var(--text)] font-medium leading-snug">
+                    Agentic systems · Finetuning · RAG · OCR
+                  </p>
                 </div>
-              ))}
-            </dl>
+                <div>
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-2">
+                    Education
+                  </p>
+                  <p className="inline-flex items-center gap-2 text-sm text-[var(--text)] font-medium">
+                    <HiOutlineAcademicCap className="w-4 h-4 text-[var(--accent-text)]" />
+                    MCA
+                  </p>
+                </div>
+              </div>
+            </div>
           </motion.div>
 
-          <div className="grid grid-cols-2 gap-4">
-            {stats.map((stat, i) => (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: '-60px' }}
-                transition={{ duration: 0.5, delay: i * 0.06, ease }}
-                className="tile p-6"
-              >
-                <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-none mb-3 text-[var(--text)]">
-                  <Counter end={stat.value} duration={1.3 + i * 0.15} />
-                  <span>{stat.suffix}</span>
+          {/* Stats card */}
+          <motion.div
+            onMouseMove={onMove}
+            initial={{ opacity: 0, y: 14 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-80px' }}
+            transition={{ duration: 0.5, delay: 0.08, ease }}
+            className="bento-card md:col-span-6 lg:col-span-5"
+          >
+            <div className="bento-card-inner h-full">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-5">
+                By the numbers
+              </p>
+              <div className="grid grid-cols-2 gap-5">
+                {stats.map((s) => (
+                  <div key={s.label} className="border-l border-[var(--line)] pl-4">
+                    <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight leading-none text-[var(--text)]">
+                      <Counter end={s.value} /><span>{s.suffix}</span>
+                    </p>
+                    <p className="text-[12px] text-[var(--muted)] mt-2">{s.label}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+
+          {/* Now cards */}
+          {now.map((n, i) => (
+            <motion.div
+              key={n.title}
+              onMouseMove={onMove}
+              initial={{ opacity: 0, y: 14 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.5, delay: 0.15 + i * 0.07, ease }}
+              className="bento-card md:col-span-2 lg:col-span-4"
+            >
+              <div className="bento-card-inner h-full">
+                <div className="flex items-center gap-2 mb-4 text-[var(--accent-text)]">
+                  {n.icon}
+                  <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)]">
+                    Now
+                  </p>
+                </div>
+                <h3 className="font-display text-base font-medium text-[var(--text)] mb-2">
+                  {n.title}
+                </h3>
+                <p className="text-[13.5px] text-[var(--muted)] leading-relaxed">
+                  {n.desc}
                 </p>
-                <p className="text-[13px] text-[var(--muted)] leading-snug">{stat.label}</p>
-              </motion.div>
-            ))}
-          </div>
+              </div>
+            </motion.div>
+          ))}
         </div>
       </div>
     </section>

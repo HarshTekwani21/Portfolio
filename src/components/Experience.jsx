@@ -15,14 +15,14 @@ const experiences = [
     company: 'Augmented Transformation Pvt Ltd',
     location: 'Remote',
     period: 'Jun 2025 — Oct 2025',
-    desc: 'Built RPA business solutions using Blue Prism across multiple projects and integrated Python with Blue Prism to extend automation capabilities.',
+    desc: 'Built RPA business solutions with Blue Prism across multiple projects and integrated Python with Blue Prism to extend automation capabilities.',
   },
   {
     role: 'Network Engineer Trainee',
     company: 'Orbit Techsol India Pvt Ltd',
     location: 'Delhi',
     period: 'Jan 2025 — May 2025',
-    desc: 'Gained hands-on experience with routing and switching across enterprise networking setups.',
+    desc: 'Hands-on experience with routing and switching across enterprise networking setups.',
   },
   {
     role: 'AI/ML Apprentice',
@@ -35,9 +35,19 @@ const experiences = [
 
 const ease = [0.22, 1, 0.36, 1]
 
+function useGlowTrack() {
+  return (e) => {
+    const el = e.currentTarget
+    const r = el.getBoundingClientRect()
+    el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
+    el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
+  }
+}
+
 export default function Experience() {
+  const onMove = useGlowTrack()
   return (
-    <section id="experience" className="py-20 sm:py-28 scroll-mt-20 border-t border-[var(--line)] bg-[var(--surface)]/40">
+    <section id="experience" className="py-20 sm:py-28 scroll-mt-20 border-t border-[var(--line)]">
       <div className="container-x">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
@@ -50,8 +60,8 @@ export default function Experience() {
             <p className="eyebrow mb-4">Experience</p>
             <h2 className="section-title mb-4">Where I've worked</h2>
             <p className="section-lead">
-              Four years spanning AI/ML engineering, RPA automation, and enterprise
-              networking — each role compounding into shipped production software.
+              Four roles spanning AI/ML engineering, RPA automation, and enterprise
+              networking — each compounding into production software.
             </p>
           </div>
           <a
@@ -64,43 +74,37 @@ export default function Experience() {
           </a>
         </motion.div>
 
-        <div className="relative pl-6 sm:pl-8">
-          <div className="absolute left-[5px] sm:left-[7px] top-2 bottom-2 w-px bg-[var(--line)]" />
-
+        <div className="grid gap-3 sm:gap-4">
           {experiences.map((exp, i) => (
             <motion.div
               key={exp.company + exp.period}
-              initial={{ opacity: 0, y: 16 }}
+              onMouseMove={onMove}
+              initial={{ opacity: 0, y: 14 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.5, delay: i * 0.08, ease }}
-              className="relative pb-12 last:pb-0"
+              transition={{ duration: 0.5, delay: i * 0.06, ease }}
+              className={`bento-card ${exp.current ? 'soft-grad-bg' : ''}`}
             >
-              <span
-                className={`absolute -left-6 sm:-left-8 top-2 w-2.5 h-2.5 rounded-full z-10 ${
-                  exp.current
-                    ? 'bg-[var(--accent)] ring-4 ring-[var(--accent-soft)]'
-                    : 'bg-[var(--surface-2)] border border-[var(--line-strong)]'
-                }`}
-                style={{ transform: 'translateX(1px)' }}
-              />
-
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-2 text-xs text-[var(--muted)]">
-                <span>{exp.period}</span>
-                <span className="divider-dot" />
-                <span>{exp.location}</span>
-                {exp.current && (
-                  <>
-                    <span className="divider-dot" />
-                    <span className="chip-accent !py-0 !text-[11px]">Current</span>
-                  </>
-                )}
+              <div className="bento-card-inner grid md:grid-cols-[1fr_2fr] gap-6 md:gap-10 py-6 sm:py-7">
+                <div className="flex flex-col gap-1.5">
+                  <div className="flex items-center gap-2 flex-wrap">
+                    <span className="text-[13px] text-[var(--muted-2)] font-mono">{exp.period}</span>
+                    {exp.current && (
+                      <span className="chip-green !py-[2px] !text-[10.5px]">Current</span>
+                    )}
+                  </div>
+                  <p className="text-xs text-[var(--muted)]">{exp.location}</p>
+                </div>
+                <div>
+                  <h3 className="font-display text-lg sm:text-xl font-semibold tracking-tight text-[var(--text)] leading-snug">
+                    {exp.role}
+                  </h3>
+                  <p className="text-sm text-[var(--muted-2)] mt-0.5 mb-3">{exp.company}</p>
+                  <p className="text-[14px] text-[var(--muted)] leading-relaxed max-w-2xl">
+                    {exp.desc}
+                  </p>
+                </div>
               </div>
-              <h3 className="font-display text-xl font-semibold tracking-tight mb-1 text-[var(--text)]">
-                {exp.role}
-              </h3>
-              <p className="text-sm text-[var(--muted-2)] mb-2.5">{exp.company}</p>
-              <p className="text-[14px] text-[var(--muted)] leading-relaxed max-w-2xl">{exp.desc}</p>
             </motion.div>
           ))}
         </div>
