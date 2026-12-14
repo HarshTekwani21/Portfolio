@@ -13,7 +13,7 @@ const experiences = [
   {
     role: 'Software Engineer',
     company: 'Augmented Transformation Pvt Ltd',
-    location: 'Remote',
+    location: 'Noida',
     period: 'Jun 2025 — Oct 2025',
     desc: 'Built RPA business solutions with Blue Prism across multiple projects and integrated Python with Blue Prism to extend automation capabilities.',
   },
