@@ -1,0 +1,249 @@
+%-------------------------
+% Harsh Tekwani — Resume
+% Based on Jake Gutierrez's popular LaTeX resume template
+% License: MIT
+%-------------------------
+
+\documentclass[letterpaper,11pt]{article}
+
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
+\usepackage{verbatim}
+\usepackage{enumitem}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
+\usepackage[english]{babel}
+\usepackage{tabularx}
+\input{glyphtounicode}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyfoot{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% Margins
+\addtolength{\oddsidemargin}{-0.55in}
+\addtolength{\evensidemargin}{-0.55in}
+\addtolength{\textwidth}{1.1in}
+\addtolength{\topmargin}{-0.7in}
+\addtolength{\textheight}{1.3in}
+
+\urlstyle{same}
+\raggedbottom
+\raggedright
+\setlength{\tabcolsep}{0in}
+
+% Section formatting (small caps, horizontal rule)
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
+
+% Make the generated PDF machine readable / ATS parseable
+\pdfgentounicode=1
+
+%-------------------------
+% Custom commands
+\newcommand{\resumeItem}[1]{
+  \item\small{
+    {#1 \vspace{-2pt}}
+  }
+}
+
+\newcommand{\resumeSubheading}[4]{
+  \vspace{-2pt}\item
+    \begin{tabular*}{0.97\textwidth}[t]{l@{\extracolsep{\fill}}r}
+      \textbf{#1} & \textbf{#2} \\
+      \textit{\small#3} & \textit{\small #4} \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\newcommand{\resumeProjectHeading}[2]{
+    \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      \small#1 & #2 \\
+    \end{tabular*}\vspace{-7pt}
+}
+
+\renewcommand\labelitemii{$\vcenter{\hbox{\tiny$\bullet$}}$}
+
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=0.15in, label={}]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
+
+%-------------------------------------------
+%%%%%%  RESUME STARTS HERE
+%-------------------------------------------
+\begin{document}
+
+%------- HEADER
+\begin{center}
+    \textbf{\Huge \scshape Harsh Tekwani} \\ \vspace{4pt}
+    \small Faridabad, Haryana, India $|$
+    \href{mailto:harsht3kwani@gmail.com}{\underline{harsht3kwani@gmail.com}} $|$
+    +91 8448102465 $|$
+    \href{https://linkedin.com/in/harshtekwani}{\underline{LinkedIn}} $|$
+    \href{https://github.com/HarshTekwani21}{\underline{GitHub}} $|$
+    \href{https://harshtekwani.site}{\underline{harshtekwani.site}}
+\end{center}
+
+%------- SUMMARY
+\section*{Summary}
+\small
+AI/ML Engineer with 2+ years building LLM-powered systems, agentic pipelines, and Text-to-SQL solutions for public and private sector clients at Tagbin. Skilled across GenAI (Gemini, LangChain, HuggingFace), retrieval (FAISS, RAG), fine-tuning (LoRA, PyTorch), and backend engineering (FastAPI, Groq, Ollama). Shipped production AI for the Ministry of Culture (MGMD), CBSE, Ladakh Tourism, MoDoNER / IndiaAI, and MPMKVVCL.
+\vspace{-6pt}
+
+%------- EXPERIENCE
+\section{Work Experience}
+\resumeSubHeadingListStart
+
+  \resumeSubheading
+    {AI/ML Engineer}{Tagbin Pvt Ltd, Gurugram}
+    {Nov 2025 -- Present}{}
+    \resumeItemListStart
+      \resumeItem{Delivering AI business solutions for public and private sector clients across generative AI, moderation, and analytics.}
+      \resumeItem{Building agentic and Text-to-SQL systems and improving the efficiency of production OCR engines.}
+      \resumeItem{Led delivery of MGMD Image Moderation, MoDoNER/IndiaAI DPR Analyser, CBSE AI Kiosks, Ladakh Tourism Chatbot, and MPMKVVCL analytics.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Software Engineer}{Augmented Transformation Pvt Ltd}
+    {Jun 2025 -- Oct 2025}{Remote}
+    \resumeItemListStart
+      \resumeItem{Built RPA business solutions using Blue Prism across multiple enterprise projects.}
+      \resumeItem{Integrated Python with Blue Prism to extend automation capabilities beyond native actions.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {Network Engineer Trainee}{Orbit Techsol India Pvt Ltd}
+    {Jan 2025 -- May 2025}{Delhi}
+    \resumeItemListStart
+      \resumeItem{Hands-on experience with routing and switching across enterprise networking setups.}
+    \resumeItemListEnd
+
+  \resumeSubheading
+    {AI/ML Apprentice}{Sequantix Pvt Ltd}
+    {Jun 2024 -- Sep 2024}{Remote}
+    \resumeItemListStart
+      \resumeItem{Worked on AI solutions across multiple projects; built an OCR engine and an agentic pipeline.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%------- SKILLS
+\section{Technical Skills}
+ \begin{itemize}[leftmargin=0.15in, label={}]
+    \small{\item{
+     \textbf{AI/ML \& GenAI}{: LLMs, Agents, LangChain, HuggingFace, Ollama, Groq API, Gemini, RAG Pipelines, FAISS, Prompt Engineering, LoRA Fine-Tuning, PyTorch, Transformers, Diffusion Models (FLUX), YOLO} \\
+     \textbf{Frameworks \& Libraries}{: FastAPI, Streamlit, Flask, Django, OpenCV, Pandas, NumPy, Scikit-Learn, Docker, React, Tkinter} \\
+     \textbf{Programming Languages}{: Python, JavaScript, Node.js, SQL, LaTeX}
+    }}
+ \end{itemize}
+ \vspace{-14pt}
+
+%------- PROJECTS (single section: client work, open-source, from-scratch implementations)
+\section{Projects}
+\resumeSubHeadingListStart
+
+  \resumeProjectHeading
+    {\textbf{MGMD Image Moderation Pipeline} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ Ministry of Culture} \hspace{2pt} $|$ \hspace{2pt} FastAPI, Google Vision, Gemini, FAISS}{}
+    \resumeItemListStart
+      \resumeItem{Built a high-throughput moderation platform for the \textit{Mera Gaon Meri Dharohar} cultural heritage programme, vetting user-submitted village heritage photos at national scale.}
+      \resumeItem{Combined async worker queues, Google Vision \& Gemini policy checks, FAISS duplicate detection, a deterministic rule engine, and a human review workflow with auditable trails.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{MoDoNER / IndiaAI DPR Analyser} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ Govt of India} \hspace{2pt} $|$ \hspace{2pt} LLM, Document AI}{}
+    \resumeItemListStart
+      \resumeItem{LLM pipeline that extracts, summarises, and cross-checks Detailed Project Reports for faster review of North-Eastern region development proposals.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{CBSE AI Art Kiosk \& Magic Mirror} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ CBSE} \hspace{2pt} $|$ \hspace{2pt} Generative AI, Computer Vision, Kiosk}{}
+    \resumeItemListStart
+      \resumeItem{Shipped two interactive edu-tech installations: a prompt-to-image AI art kiosk and a real-time ``magic mirror'' that stylises the visitor's reflection with AI effects for CBSE events.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{Ladakh Tourism Chatbot} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ Ladakh Tourism} \hspace{2pt} $|$ \hspace{2pt} LLM, RAG}{}
+    \resumeItemListStart
+      \resumeItem{Multilingual conversational assistant grounded in official tourism information --- helps travellers plan itineraries and surface practical travel knowledge.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{MPMKVVCL Analytical Dashboards \& Reports} \hspace{2pt} $|$ \hspace{2pt} \emph{Tagbin $\cdot$ MPMKVVCL} \hspace{2pt} $|$ \hspace{2pt} Analytics}{}
+    \resumeItemListStart
+      \resumeItem{Operational dashboards and scheduled reports on consumption, outages, and distribution performance for a Madhya Pradesh state electricity distribution utility.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{TaskBotIX --- Multi-Agent Document Platform} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, Groq, Ollama, LangChain}{}
+    \resumeItemListStart
+      \resumeItem{Create and manage document-grounded AI agents with multi-user authentication, per-user agent workspaces, and a FastAPI backend --- Groq for hosted inference, Ollama for private local models.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{AI ART Nano} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, Gemini, LLM}{}
+    \resumeItemListStart
+      \resumeItem{Kids-friendly three-word art generator: CSV-constrained word selection, LLM-crafted sentence, and Gemini image generation served through FastAPI with a single-file UI.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{AgentForge --- Multi-Agent Task System} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} Python, Agents}{}
+    \resumeItemListStart
+      \resumeItem{Planner / Researcher / Executor / Reviewer agent architecture with sandboxed tools and an offline rule-based backend for deterministic agent loops.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{TinyLM \& LoRA Forge} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} PyTorch, GPT, LoRA}{}
+    \resumeItemListStart
+      \resumeItem{Trained a character-level GPT language model from scratch in PyTorch on CPU --- full training loop, perplexity evaluation, and checkpoint-based generation.}
+      \resumeItem{Implemented hand-rolled parameter-efficient (LoRA) fine-tuning of a tiny GPT with base-vs-tuned evaluation and mergeable adapters.}
+    \resumeItemListEnd
+
+  \resumeProjectHeading
+    {\textbf{OCR Microservice} \hspace{2pt} $|$ \hspace{2pt} \emph{Open source} \hspace{2pt} $|$ \hspace{2pt} FastAPI, OCR, Docker}{}
+    \resumeItemListStart
+      \resumeItem{High-performance OCR service extracting text from images and PDFs with multi-language support --- clean REST API with structured JSON output, Docker-ready.}
+    \resumeItemListEnd
+
+\resumeSubHeadingListEnd
+
+%------- EDUCATION
+\section{Education}
+  \resumeSubHeadingListStart
+    \resumeSubheading
+      {Master's of Computer Application (CGPA: 7.63)}{2023 -- 2025}
+      {Manav Rachna International Institute of Research and Studies}{}
+    \resumeSubheading
+      {Bachelor of Computer Application (73.07\%)}{2020 -- 2023}
+      {SD. (PG) College, Kurukshetra University}{}
+  \resumeSubHeadingListEnd
+
+%------- CERTIFICATIONS
+\section{Training \& Certifications}
+ \begin{itemize}[leftmargin=0.15in, label={$\bullet$}]
+    \small{
+      \item \textbf{Alibaba Cloud:} Certified Developer
+      \item \textbf{NPTEL:} Introduction to Industry 4.0 and Industrial Internet of Things; Leadership and Team Effectiveness
+      \item \textbf{Udemy:} Django and React Full Stack
+      \item \textbf{NICE Computer and Education Welfare Trust:} Graphic Designer Program; Assistant Programmer Program
+    }
+ \end{itemize}
+ \vspace{-10pt}
+
+%------- ACHIEVEMENTS
+\section{Achievements}
+ \begin{itemize}[leftmargin=0.15in, label={$\bullet$}]
+    \small{
+      \item Organised a Symposium: \emph{Quantum Pulse --- Accelerating AI Pathways}.
+      \item Gold Medal at State Level Interschool Exhibition by the Director of Education.
+      \item Research paper published on 3D Modelling and Photogrammetry.
+    }
+ \end{itemize}
+
+\end{document}

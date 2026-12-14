@@ -1,0 +1,42 @@
+name: Build Resume PDF
+on:
+  push:
+    branches: [master]
+    paths:
+      - 'resume/**'
+      - '.github/workflows/resume.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile LaTeX
+        uses: xu-cheng/latex-action@v3
+        with:
+          root_file: cv.tex
+          working_directory: resume
+          latexmk_use_lualatex: false
+          args: -pdf -interaction=nonstopmode -halt-on-error
+
+      - name: Copy PDF into public/
+        run: |
+          mkdir -p public
+          cp resume/cv.pdf public/cv.pdf
+
+      - name: Commit updated cv.pdf
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/cv.pdf
+          if git diff --cached --quiet; then
+            echo "No PDF changes to commit."
+          else
+            git commit -m "resume: rebuild cv.pdf [skip ci]"
+            git push
+          fi
