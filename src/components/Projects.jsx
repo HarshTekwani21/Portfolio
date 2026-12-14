@@ -72,28 +72,32 @@ const ease = [0.22, 1, 0.36, 1]
 
 export default function Projects() {
   return (
-    <section id="work" className="py-12 sm:py-16 scroll-mt-20">
+    <section id="work" className="py-20 sm:py-28 scroll-mt-20">
       <div className="container-x">
         <motion.div
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease }}
-          className="flex flex-wrap items-end justify-between gap-6 mb-14"
+          transition={{ duration: 0.6, ease }}
+          className="flex flex-wrap items-end justify-between gap-6 mb-12"
         >
-          <div>
-            <p className="eyebrow mb-5">02 // selected_work</p>
-            <h2 className="section-title">
-              Featured <span className="glow-text">projects</span>
-            </h2>
+          <div className="max-w-2xl">
+            <p className="eyebrow mb-4">Selected work</p>
+            <h2 className="section-title mb-4">Projects</h2>
+            <p className="section-lead">
+              A curated sample of shipped and open-source work across agentic systems,
+              retrieval, generative image, and OCR.
+            </p>
           </div>
           <a
             href="https://github.com/HarshTekwani21"
             target="_blank"
             rel="noreferrer"
-            className="mono text-[11px] tracking-[0.18em] uppercase text-[var(--muted)] hover:text-[var(--accent-text)] transition-colors link-underline"
+            className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors link-underline"
           >
-            git clone --all ↗
+            <VscGithub className="w-4 h-4" />
+            All repositories
+            <HiArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </motion.div>
 
@@ -104,40 +108,28 @@ export default function Projects() {
               href={p.github}
               target="_blank"
               rel="noreferrer"
-              initial={{ opacity: 0, y: 30 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-60px' }}
-              transition={{ duration: 0.6, delay: i * 0.1, ease }}
-              className="tile group flex flex-col overflow-hidden hover:!border-[var(--accent)] hover:-translate-y-1.5"
+              transition={{ duration: 0.5, delay: i * 0.05, ease }}
+              className="tile group flex flex-col p-6 h-full"
             >
-              {/* Module header bar */}
-              <div className="terminal-bar !bg-transparent">
-                <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse-glow" />
-                <span className="mono text-[10px] tracking-[0.12em] text-[var(--muted)]">
-                  module_{String(i + 1).padStart(2, '0')} / {p.id}.sys
+              <div className="flex items-start justify-between mb-5">
+                <span className="inline-flex items-center justify-center w-9 h-9 rounded-lg border border-[var(--line)] bg-[var(--surface-2)] text-[var(--muted-2)] group-hover:text-[var(--text)] group-hover:border-[var(--line-strong)] transition-colors">
+                  <VscGithub className="w-4 h-4" />
                 </span>
+                <HiArrowUpRight className="w-4 h-4 text-[var(--muted)] transition-all duration-300 group-hover:text-[var(--accent-text)] group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </div>
 
-              <div className="p-6 flex flex-col grow">
-                <h3 className="font-display text-lg sm:text-xl font-semibold tracking-tight leading-snug mb-3 group-hover:text-[var(--accent-text)] transition-colors">
-                  {p.title}
-                </h3>
-                <p className="text-[13.5px] text-[var(--muted)] leading-relaxed mb-5 grow">{p.desc}</p>
-                <div className="flex flex-wrap gap-2 mb-6">
-                  {p.tags.map((t) => (
-                    <span
-                      key={t}
-                      className="mono text-[10px] tracking-[0.08em] uppercase px-2.5 py-1 rounded border border-[var(--line)] text-[var(--muted)] group-hover:border-[var(--line-strong)] transition-colors"
-                    >
-                      {t}
-                    </span>
-                  ))}
-                </div>
-                <span className="mono text-[11px] tracking-[0.14em] uppercase text-[var(--accent-text)] inline-flex items-center gap-1.5">
-                  <VscGithub className="w-3.5 h-3.5" />
-                  {p.github.replace(/\/$/, '').split('/').length > 4 ? 'open_source' : 'view_github'}
-                  <HiArrowUpRight className="w-3.5 h-3.5 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-                </span>
+              <h3 className="font-display text-lg font-semibold tracking-tight leading-snug mb-2 text-[var(--text)]">
+                {p.title}
+              </h3>
+              <p className="text-[14px] text-[var(--muted)] leading-relaxed mb-5 grow">{p.desc}</p>
+
+              <div className="flex flex-wrap gap-1.5">
+                {p.tags.map((t) => (
+                  <span key={t} className="chip">{t}</span>
+                ))}
               </div>
             </motion.a>
           ))}

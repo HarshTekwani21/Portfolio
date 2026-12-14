@@ -13,53 +13,50 @@ const ease = [0.22, 1, 0.36, 1]
 
 export default function Contact() {
   return (
-    <section id="contact" className="py-16 sm:py-24 scroll-mt-20">
+    <section id="contact" className="py-24 sm:py-32 scroll-mt-20 border-t border-[var(--line)]">
       <div className="container-x">
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, ease }}
-          className="eyebrow mb-8"
+          transition={{ duration: 0.6, ease }}
+          className="eyebrow mb-6"
         >
-          06 // contact
+          Contact
         </motion.p>
 
         <motion.h2
-          initial={{ opacity: 0, y: 32 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.8, delay: 0.1, ease }}
-          className="display-hero text-[clamp(2.5rem,8vw,6.5rem)] mb-8"
+          transition={{ duration: 0.7, delay: 0.05, ease }}
+          className="font-display font-semibold tracking-[-0.03em] leading-[1.05] text-[clamp(2.25rem,6vw,4.5rem)] mb-6 max-w-3xl"
         >
-          Let&rsquo;s build
-          <br />
-          <span className="glow-text">together_</span>
+          Let's build something together.
         </motion.h2>
 
         <motion.p
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, delay: 0.2, ease }}
-          className="mono text-[13px] text-[var(--muted)] leading-relaxed max-w-md mb-12"
+          transition={{ duration: 0.6, delay: 0.15, ease }}
+          className="section-lead mb-10"
         >
-          <span className="text-[var(--accent-text)]">$</span> echo &quot;have a project or an
-          idea in mind? drop me a line&quot;
+          Have a project, a research question, or a role in mind? I'd love to hear
+          about it. The fastest way to reach me is email.
         </motion.p>
 
-        {/* Giant email link */}
         <motion.a
-          initial={{ opacity: 0, y: 24 }}
+          initial={{ opacity: 0, y: 16 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
-          transition={{ duration: 0.7, delay: 0.3, ease }}
+          transition={{ duration: 0.6, delay: 0.25, ease }}
           href="mailto:harsht3kwani@gmail.com"
-          className="group inline-flex flex-wrap items-center gap-4 mono text-[clamp(1.1rem,3.5vw,2.25rem)] font-bold tracking-tight link-underline mb-14"
+          className="group inline-flex items-center gap-3 font-display text-[clamp(1.25rem,3vw,1.8rem)] font-medium tracking-tight text-[var(--text)] mb-12 link-underline"
         >
           harsht3kwani@gmail.com
-          <span className="flex items-center justify-center w-12 h-12 sm:w-14 sm:h-14 rounded-lg bg-[var(--accent)] text-[var(--accent-ink)] [box-shadow:0_0_24px_var(--glow)] transition-transform duration-300 group-hover:rotate-45">
-            <HiArrowUpRight className="w-5 h-5 sm:w-6 sm:h-6" />
+          <span className="flex items-center justify-center w-10 h-10 rounded-full bg-[var(--surface)] border border-[var(--line-strong)] transition-colors group-hover:bg-[var(--accent)] group-hover:border-[var(--accent)] group-hover:text-[var(--accent-ink)]">
+            <HiArrowUpRight className="w-4 h-4" />
           </span>
         </motion.a>
 
@@ -67,7 +64,7 @@ export default function Contact() {
           initial={{ opacity: 0 }}
           whileInView={{ opacity: 1 }}
           viewport={{ once: true }}
-          transition={{ duration: 0.7, delay: 0.4 }}
+          transition={{ duration: 0.6, delay: 0.35 }}
           className="flex flex-wrap gap-3"
         >
           {links.map((link) => (
@@ -76,7 +73,7 @@ export default function Contact() {
               href={link.href}
               target={link.href.startsWith('http') ? '_blank' : undefined}
               rel={link.href.startsWith('http') ? 'noreferrer' : undefined}
-              className="btn-outline !py-2.5 !px-5 !text-[11px]"
+              className="btn-ghost"
             >
               {link.icon}
               {link.label}

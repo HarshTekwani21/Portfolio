@@ -4,11 +4,11 @@ import { HiMenu, HiX, HiSun, HiMoon } from 'react-icons/hi'
 import { HiArrowUpRight } from 'react-icons/hi2'
 
 const links = [
-  { label: './about', href: '#about' },
-  { label: './work', href: '#work' },
-  { label: './experience', href: '#experience' },
-  { label: './skills', href: '#skills' },
-  { label: './contact', href: '#contact' },
+  { label: 'About', href: '#about' },
+  { label: 'Work', href: '#work' },
+  { label: 'Experience', href: '#experience' },
+  { label: 'Skills', href: '#skills' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar({ light, setLight }) {
@@ -18,7 +18,7 @@ export default function Navbar({ light, setLight }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 30)
+      setScrolled(window.scrollY > 24)
       const ids = links.map(l => l.href.slice(1)).reverse()
       let found = ''
       for (const id of ids) {
@@ -36,31 +36,28 @@ export default function Navbar({ light, setLight }) {
 
   return (
     <motion.header
-      initial={{ y: -70, opacity: 0 }}
+      initial={{ y: -60, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
-      transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+      transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[var(--bg)]/85 backdrop-blur-xl border-b border-[var(--line)]'
+          ? 'bg-[var(--bg)]/80 backdrop-blur-xl border-b border-[var(--line)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
-      <nav className="container-x flex items-center justify-between h-[72px]">
-        {/* Prompt-style wordmark */}
-        <a href="#home" className="mono text-sm font-bold tracking-tight">
-          <span className="text-[var(--accent-text)]">~/</span>harsh.tekwani
-          <span className="cursor-block !h-[0.9em]" />
+      <nav className="container-x flex items-center justify-between h-[64px]">
+        <a href="#home" className="font-display text-base font-semibold tracking-tight text-[var(--text)]">
+          Harsh Tekwani
         </a>
 
-        {/* Desktop links */}
-        <div className="hidden md:flex items-center gap-6">
+        <div className="hidden md:flex items-center gap-1">
           {links.map((l) => (
             <a
               key={l.href}
               href={l.href}
-              className={`mono text-[12px] tracking-wide transition-all ${
+              className={`px-3 py-1.5 rounded-md text-sm transition-colors ${
                 active === l.href.slice(1)
-                  ? 'text-[var(--accent-text)] [text-shadow:0_0_12px_var(--glow)]'
+                  ? 'text-[var(--text)] bg-[var(--surface)]'
                   : 'text-[var(--muted)] hover:text-[var(--text)]'
               }`}
             >
@@ -69,7 +66,7 @@ export default function Navbar({ light, setLight }) {
           ))}
         </div>
 
-        <div className="flex items-center gap-2.5">
+        <div className="flex items-center gap-2">
           <button
             onClick={() => setLight(!light)}
             className="icon-btn"
@@ -81,9 +78,9 @@ export default function Navbar({ light, setLight }) {
           <a
             href="/cv.pdf"
             target="_blank"
-            className="hidden md:inline-flex btn-accent !px-4 !py-2 !text-[11px]"
+            className="hidden md:inline-flex btn-primary !py-1.5 !px-3.5 !text-[13px]"
           >
-            resume
+            Resume
             <HiArrowUpRight className="w-3.5 h-3.5" />
           </a>
 
@@ -97,30 +94,28 @@ export default function Navbar({ light, setLight }) {
         </div>
       </nav>
 
-      {/* Mobile menu */}
       <AnimatePresence>
         {open && (
           <motion.div
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: 'auto' }}
             exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
+            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
             className="md:hidden overflow-hidden bg-[var(--bg)] border-b border-[var(--line)]"
           >
             <div className="container-x py-4 flex flex-col">
-              {links.map((l, i) => (
+              {links.map((l) => (
                 <a
                   key={l.href}
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between py-3.5 border-b border-[var(--line)] last:border-0 mono text-base"
+                  className="py-3 border-b border-[var(--line)] last:border-0 text-[15px] text-[var(--text)]"
                 >
                   {l.label}
-                  <span className="mono text-[10px] text-[var(--muted)]">0{i + 1}</span>
                 </a>
               ))}
-              <a href="/cv.pdf" target="_blank" className="btn-accent justify-center mt-4">
-                resume <HiArrowUpRight className="w-4 h-4" />
+              <a href="/cv.pdf" target="_blank" className="btn-primary justify-center mt-4">
+                Resume <HiArrowUpRight className="w-4 h-4" />
               </a>
             </div>
           </motion.div>
