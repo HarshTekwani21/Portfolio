@@ -11,9 +11,9 @@ const socials = [
 ]
 
 const stats = [
-  { v: '16+', k: 'Repos shipped' },
-  { v: '3', k: 'Papers reproduced' },
-  { v: '4', k: 'Companies' },
+  { v: '8', k: 'Client projects' },
+  { v: '16+', k: 'Open-source repos' },
+  { v: '3', k: 'Paper repros' },
 ]
 
 const ease = [0.22, 1, 0.36, 1]

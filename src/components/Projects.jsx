@@ -79,6 +79,73 @@ const applied = [
   },
 ]
 
+const client = [
+  {
+    id: 'ladakh-tourism-chatbot',
+    title: 'Ladakh Tourism Chatbot',
+    desc: 'Conversational assistant for the Ladakh Tourism department — helps travellers plan itineraries, discover destinations, and surface practical travel information through a grounded LLM chat interface.',
+    tags: ['LLM', 'RAG', 'Tourism'],
+    sector: 'Government',
+    client: 'Ladakh Tourism',
+  },
+  {
+    id: 'moc-chatbot',
+    title: 'MoC Chatbot',
+    desc: 'Information chatbot for the Ministry of Culture — answers citizen and stakeholder queries about schemes, programmes, and departmental information, grounded in official sources.',
+    tags: ['LLM', 'RAG', 'Citizen Services'],
+    sector: 'Government',
+    client: 'Ministry of Culture',
+  },
+  {
+    id: 'mpmkvvcl-dashboards',
+    title: 'MPMKVVCL Analytical Dashboards & Reports',
+    desc: 'Analytics platform for Madhya Pradesh Madhya Kshetra Vidyut Vitaran Co. Ltd. — operational dashboards and scheduled reports on consumption, outages, and distribution performance across the service area.',
+    tags: ['Analytics', 'Dashboards', 'Reports'],
+    sector: 'Utilities',
+    client: 'MPMKVVCL',
+  },
+  {
+    id: 'mgmd-image-moderation',
+    title: 'MGMD Image Moderation',
+    desc: 'Automated image moderation pipeline for the Mera Gaon Meri Dharohar cultural heritage programme — vision checks, policy rules, and a human review loop vetting user-submitted village heritage photos at scale.',
+    tags: ['Moderation', 'Vision', 'Rule Engine', 'Review Loop'],
+    sector: 'Government · Culture',
+    client: 'Ministry of Culture — MGMD',
+  },
+  {
+    id: 'cbse-ai-art-kiosk',
+    title: 'CBSE AI Art Kiosk',
+    desc: 'Interactive AI art kiosk for CBSE events — prompt-to-image generation on a touchscreen experience designed for student engagement at exhibitions and expos.',
+    tags: ['Generative Art', 'Kiosk', 'Edu-tech'],
+    sector: 'Education',
+    client: 'CBSE',
+  },
+  {
+    id: 'cbse-magic-mirror',
+    title: 'CBSE Magic Mirror Kiosk',
+    desc: 'Generative "magic mirror" kiosk for CBSE activations — real-time computer vision transforms the visitor\'s reflection with AI effects for an interactive installation experience.',
+    tags: ['Computer Vision', 'Kiosk', 'Real-time'],
+    sector: 'Education',
+    client: 'CBSE',
+  },
+  {
+    id: 'modoner-dpr-analyser',
+    title: 'MoDoNER / IndiaAI DPR Analyser',
+    desc: 'AI-powered Detailed Project Report analyser for the Ministry of Development of North Eastern Region and the IndiaAI initiative — LLM pipeline that extracts, summarises, and cross-checks DPR submissions for faster review.',
+    tags: ['LLM', 'Document AI', 'Summarisation'],
+    sector: 'Government · Policy',
+    client: 'MoDoNER / IndiaAI',
+  },
+  {
+    id: 'mgmd-stock-videos',
+    title: 'MGMD Automated Stock Videos',
+    desc: 'Automated video generation pipeline for MGMD submissions — stitches heritage photos into produced stock-style videos with transitions, overlays, and soundtracks.',
+    tags: ['Video Gen', 'Automation', 'Pipelines'],
+    sector: 'Government · Culture',
+    client: 'Ministry of Culture — MGMD',
+  },
+]
+
 const research = [
   {
     id: 'reverseforge',
@@ -187,6 +254,41 @@ function Card({ p, i }) {
   )
 }
 
+function ClientCard({ p, i }) {
+  const onMove = useGlowTrack()
+  return (
+    <motion.div
+      onMouseMove={onMove}
+      initial={{ opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, margin: '-60px' }}
+      transition={{ duration: 0.5, delay: Math.min(i, 5) * 0.05, ease }}
+      className="bento-card group flex flex-col h-full"
+    >
+      <div className="bento-card-inner flex flex-col h-full">
+        <div className="flex items-start justify-between gap-3 mb-4">
+          <span className="chip-accent !py-[3px] !text-[10.5px]">Client · Tagbin</span>
+          <span className="text-[10px] uppercase tracking-[0.12em] text-[var(--muted)] text-right leading-tight">
+            {p.sector}
+          </span>
+        </div>
+        <h3 className="font-display text-[17px] font-semibold tracking-tight leading-snug mb-1 text-[var(--text)]">
+          {p.title}
+        </h3>
+        <p className="text-[11px] text-[var(--muted)] mb-3 uppercase tracking-[0.1em]">
+          {p.client}
+        </p>
+        <p className="text-[13.5px] text-[var(--muted)] leading-relaxed mb-5 grow">{p.desc}</p>
+        <div className="flex flex-wrap gap-1.5">
+          {p.tags.map((t) => (
+            <span key={t} className="chip">{t}</span>
+          ))}
+        </div>
+      </div>
+    </motion.div>
+  )
+}
+
 function Featured({ p }) {
   const onMove = useGlowTrack()
   return (
@@ -268,8 +370,9 @@ export default function Projects() {
             <p className="eyebrow mb-4">Selected work</p>
             <h2 className="section-title mb-4">Projects</h2>
             <p className="section-lead">
-              A sample of shipped systems and open research — spanning agentic systems,
-              retrieval, fine-tuning, and paper reproductions.
+              Deployed client systems at Tagbin, shipped open-source projects, and
+              open research — spanning agentic systems, retrieval, fine-tuning, and
+              paper reproductions.
             </p>
           </div>
           <a
@@ -285,6 +388,23 @@ export default function Projects() {
         </motion.div>
 
         <Featured p={featured} />
+
+        <div className="mb-12">
+          <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">
+            <div className="flex items-baseline gap-3">
+              <h3 className="font-display text-sm font-semibold uppercase tracking-[0.14em] text-[var(--muted-2)]">
+                Client engagements at Tagbin
+              </h3>
+              <span className="text-xs text-[var(--muted)]">{client.length} projects</span>
+            </div>
+            <p className="text-xs text-[var(--muted)] max-w-md">
+              Deployed work for government, education and utilities. Code is client-owned.
+            </p>
+          </div>
+          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-3 sm:gap-4">
+            {client.map((p, i) => <ClientCard key={p.id} p={p} i={i} />)}
+          </div>
+        </div>
 
         <div className="mb-12">
           <div className="flex items-baseline justify-between gap-4 mb-5">

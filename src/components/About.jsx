@@ -4,8 +4,8 @@ import { HiOutlineAcademicCap } from 'react-icons/hi'
 import { HiOutlineBolt, HiOutlineCpuChip, HiOutlineBeaker } from 'react-icons/hi2'
 
 const stats = [
-  { value: 2, suffix: '+', label: 'Years' },
-  { value: 16, suffix: '+', label: 'Projects' },
+  { value: 8, suffix: '', label: 'Client projects' },
+  { value: 16, suffix: '+', label: 'Open-source repos' },
   { value: 15, suffix: '+', label: 'Technologies' },
   { value: 4, suffix: '', label: 'Companies' },
 ]
