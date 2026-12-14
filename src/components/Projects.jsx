@@ -2,17 +2,15 @@ import { motion } from 'framer-motion'
 import { HiArrowUpRight } from 'react-icons/hi2'
 import { VscGithub } from 'react-icons/vsc'
 
-const featured = {
-  id: 'image-moderation',
-  title: 'AI Image Moderation Pipeline',
-  summary: 'A production-grade moderation system blending ML and deterministic policy.',
-  desc: 'FastAPI with async worker queues, Google Vision and Gemini checks, FAISS duplicate detection, a rule engine, and a human review workflow — designed to scale moderation decisions with auditable trails.',
-  tags: ['FastAPI', 'Gemini', 'Google Vision', 'FAISS', 'Python'],
-  status: 'Shipped',
-  github: 'https://github.com/HarshTekwani21/Image_Moderation',
-}
-
 const applied = [
+  {
+    id: 'image-moderation',
+    title: 'AI Image Moderation Pipeline',
+    desc: 'FastAPI with async worker queues, Google Vision and Gemini checks, FAISS duplicate detection, a rule engine, and a human review workflow — scalable moderation decisions with auditable trails.',
+    tags: ['FastAPI', 'Gemini', 'Google Vision', 'FAISS'],
+    status: 'Shipped',
+    github: 'https://github.com/HarshTekwani21/Image_Moderation',
+  },
   {
     id: 'ai-art-nano',
     title: 'AI ART Nano',
@@ -289,72 +287,6 @@ function ClientCard({ p, i }) {
   )
 }
 
-function Featured({ p }) {
-  const onMove = useGlowTrack()
-  return (
-    <motion.a
-      href={p.github}
-      target="_blank"
-      rel="noreferrer"
-      onMouseMove={onMove}
-      initial={{ opacity: 0, y: 20 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, margin: '-80px' }}
-      transition={{ duration: 0.6, ease }}
-      className="bento-card group soft-grad-bg mb-10"
-    >
-      <div className="bento-card-inner p-7 sm:p-10 grid md:grid-cols-[1.4fr_1fr] gap-8 items-center">
-        <div>
-          <div className="flex items-center gap-2 mb-5">
-            <span className={`${statusChip(p.status)} !text-[11px]`}>{p.status}</span>
-            <span className="chip-accent !text-[11px]">Featured</span>
-          </div>
-          <h3 className="font-display text-2xl sm:text-3xl font-semibold tracking-tight leading-tight mb-3 text-[var(--text)]">
-            {p.title}
-          </h3>
-          <p className="text-[var(--muted-2)] text-base leading-relaxed mb-4 max-w-xl">
-            {p.summary}
-          </p>
-          <p className="text-[14px] text-[var(--muted)] leading-relaxed max-w-xl mb-6">
-            {p.desc}
-          </p>
-          <div className="flex flex-wrap gap-1.5 mb-6">
-            {p.tags.map((t) => (
-              <span key={t} className="chip">{t}</span>
-            ))}
-          </div>
-          <span className="inline-flex items-center gap-2 text-sm text-[var(--text)] group-hover:text-[var(--accent-text)] transition-colors">
-            <VscGithub className="w-4 h-4" />
-            View on GitHub
-            <HiArrowUpRight className="w-3.5 h-3.5 transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-          </span>
-        </div>
-
-        {/* Visual accent */}
-        <div className="relative rounded-xl border border-[var(--line)] bg-[var(--bg)]/60 p-6 h-full min-h-[200px] overflow-hidden">
-          <div className="absolute inset-0 dot-grid-bg opacity-70" aria-hidden />
-          <div className="relative grid grid-cols-2 gap-3 h-full content-center">
-            {[
-              { k: 'async queues', v: 'FastAPI + workers' },
-              { k: 'duplicate detect', v: 'FAISS' },
-              { k: 'vision checks', v: 'Google Vision' },
-              { k: 'policy LLM', v: 'Gemini' },
-            ].map((x) => (
-              <div
-                key={x.k}
-                className="rounded-lg border border-[var(--line)] bg-[var(--surface)]/80 backdrop-blur p-3"
-              >
-                <p className="text-[10px] uppercase tracking-[0.12em] text-[var(--muted)]">{x.k}</p>
-                <p className="text-[13px] text-[var(--text)] mt-1 leading-snug">{x.v}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </motion.a>
-  )
-}
-
 export default function Projects() {
   return (
     <section id="work" className="py-20 sm:py-28 scroll-mt-20 border-t border-[var(--line)]">
@@ -371,8 +303,8 @@ export default function Projects() {
             <h2 className="section-title mb-4">Projects</h2>
             <p className="section-lead">
               Deployed client systems at Tagbin, shipped open-source projects, and
-              open research — spanning agentic systems, retrieval, fine-tuning, and
-              paper reproductions.
+              from-scratch research work — spanning agentic systems, retrieval,
+              fine-tuning, and foundational implementations.
             </p>
           </div>
           <a
@@ -386,8 +318,6 @@ export default function Projects() {
             <HiArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </motion.div>
-
-        <Featured p={featured} />
 
         <div className="mb-12">
           <div className="flex flex-wrap items-baseline justify-between gap-4 mb-5">

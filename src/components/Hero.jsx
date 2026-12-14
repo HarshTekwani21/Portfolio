@@ -2,7 +2,12 @@ import { motion } from 'framer-motion'
 import { HiOutlineMail, HiOutlineLocationMarker } from 'react-icons/hi'
 import { HiArrowUpRight, HiOutlineSparkles } from 'react-icons/hi2'
 import { VscGithub } from 'react-icons/vsc'
-import { FaLinkedinIn } from 'react-icons/fa'
+import { FaLinkedinIn, FaGem } from 'react-icons/fa'
+import {
+  SiPython, SiLangchain, SiFastapi, SiHuggingface, SiReact,
+  SiDjango, SiFlask, SiOpencv, SiPandas, SiScikitlearn,
+  SiDocker, SiTensorflow, SiPytorch,
+} from 'react-icons/si'
 
 const socials = [
   { icon: <VscGithub className="w-4 h-4" />, label: 'GitHub', href: 'https://github.com/HarshTekwani21' },
@@ -15,26 +20,42 @@ const stats = [
   { v: '16+', k: 'Open-source repos' },
 ]
 
+const tools = [
+  { name: 'Python', icon: <SiPython /> },
+  { name: 'PyTorch', icon: <SiPytorch /> },
+  { name: 'TensorFlow', icon: <SiTensorflow /> },
+  { name: 'HuggingFace', icon: <SiHuggingface /> },
+  { name: 'LangChain', icon: <SiLangchain /> },
+  { name: 'Gemini', icon: <FaGem /> },
+  { name: 'FastAPI', icon: <SiFastapi /> },
+  { name: 'Django', icon: <SiDjango /> },
+  { name: 'Flask', icon: <SiFlask /> },
+  { name: 'Docker', icon: <SiDocker /> },
+  { name: 'React', icon: <SiReact /> },
+  { name: 'OpenCV', icon: <SiOpencv /> },
+  { name: 'Pandas', icon: <SiPandas /> },
+  { name: 'scikit-learn', icon: <SiScikitlearn /> },
+]
+
 const ease = [0.22, 1, 0.36, 1]
 
 function useGlowTrack() {
-  const onMove = (e) => {
+  return (e) => {
     const el = e.currentTarget
     const r = el.getBoundingClientRect()
     el.style.setProperty('--mx', `${((e.clientX - r.left) / r.width) * 100}%`)
     el.style.setProperty('--my', `${((e.clientY - r.top) / r.height) * 100}%`)
   }
-  return onMove
 }
 
-function Card({ className = '', children, interactive = true }) {
+function Card({ className = '', children, delay = 0 }) {
   const onMove = useGlowTrack()
   return (
     <motion.div
       initial={{ opacity: 0, y: 16 }}
       animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.6, ease }}
-      onMouseMove={interactive ? onMove : undefined}
+      transition={{ duration: 0.6, delay, ease }}
+      onMouseMove={onMove}
       className={`bento-card ${className}`}
     >
       {children}
@@ -49,8 +70,8 @@ export default function Hero() {
       <div className="absolute inset-0 subtle-grid pointer-events-none -z-10" aria-hidden />
 
       <div className="container-x">
-        <div className="bento grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3 sm:gap-4">
-          {/* --- NAME / INTRO (large) --- */}
+        <div className="bento grid-cols-1 md:grid-cols-6 lg:grid-cols-12 gap-3 sm:gap-4 auto-rows-[minmax(0,_auto)]">
+          {/* --- NAME / INTRO (large, spans two rows on lg) --- */}
           <Card className="md:col-span-6 lg:col-span-8 lg:row-span-2">
             <div className="bento-card-inner flex flex-col justify-between gap-8 h-full">
               <div>
@@ -128,8 +149,8 @@ export default function Hero() {
             </div>
           </Card>
 
-          {/* --- MINI CODE / MANIFESTO CARD --- */}
-          <Card className="md:col-span-3 lg:col-span-4 soft-grad-bg">
+          {/* --- CODE MANIFESTO (row 1 right) --- */}
+          <Card className="md:col-span-3 lg:col-span-4 soft-grad-bg" delay={0.1}>
             <div className="bento-card-inner flex flex-col h-full">
               <div className="flex items-center gap-2 mb-5">
                 <span className="w-2.5 h-2.5 rounded-full bg-[var(--line-strong)]" />
@@ -151,8 +172,8 @@ export default function Hero() {
             </div>
           </Card>
 
-          {/* --- CURRENTLY BUILDING / FOCUS CARD --- */}
-          <Card className="md:col-span-3 lg:col-span-4">
+          {/* --- CURRENTLY SHIPPING (row 2 right) --- */}
+          <Card className="md:col-span-3 lg:col-span-4" delay={0.15}>
             <div className="bento-card-inner flex flex-col h-full">
               <div className="flex items-center gap-2 mb-5">
                 <HiOutlineSparkles className="w-4 h-4 text-[var(--accent-text)]" />
@@ -172,13 +193,33 @@ export default function Hero() {
             </div>
           </Card>
 
-          {/* --- STATS CARD --- */}
-          <Card className="md:col-span-3 lg:col-span-5 radial-fade-bl">
+          {/* --- ROW 3 : Tech logos (6) + Stats (3) + Location (3) = 12 --- */}
+
+          <Card className="md:col-span-6 lg:col-span-6 radial-fade-bl" delay={0.2}>
+            <div className="bento-card-inner h-full">
+              <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-5">
+                Core toolkit
+              </p>
+              <div className="grid grid-cols-7 gap-2.5">
+                {tools.map((t) => (
+                  <div
+                    key={t.name}
+                    title={t.name}
+                    className="aspect-square rounded-lg border border-[var(--line)] bg-[var(--bg)]/60 flex items-center justify-center text-[var(--muted-2)] hover:text-[var(--text)] hover:border-[var(--line-strong)] transition-colors"
+                  >
+                    <span className="text-lg sm:text-xl">{t.icon}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </Card>
+
+          <Card className="md:col-span-3 lg:col-span-3" delay={0.25}>
             <div className="bento-card-inner h-full">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-4">
                 By the numbers
               </p>
-              <div className="grid grid-cols-2 gap-4">
+              <div className="grid grid-cols-1 gap-4">
                 {stats.map((s) => (
                   <div key={s.k}>
                     <p className="font-display text-3xl sm:text-4xl font-semibold tracking-tight text-[var(--text)]">
@@ -188,34 +229,10 @@ export default function Hero() {
                   </div>
                 ))}
               </div>
-              <svg
-                viewBox="0 0 220 34"
-                className="w-full h-10 mt-5"
-                preserveAspectRatio="none"
-                aria-hidden
-              >
-                <defs>
-                  <linearGradient id="spark" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0%" stopColor="var(--accent)" stopOpacity="0.35" />
-                    <stop offset="100%" stopColor="var(--accent)" stopOpacity="0" />
-                  </linearGradient>
-                </defs>
-                <path
-                  d="M0 28 L20 22 L40 25 L60 18 L80 20 L100 14 L120 16 L140 10 L160 12 L180 6 L200 8 L220 2"
-                  fill="none"
-                  stroke="var(--accent)"
-                  strokeWidth="1.4"
-                />
-                <path
-                  d="M0 28 L20 22 L40 25 L60 18 L80 20 L100 14 L120 16 L140 10 L160 12 L180 6 L200 8 L220 2 L220 34 L0 34 Z"
-                  fill="url(#spark)"
-                />
-              </svg>
             </div>
           </Card>
 
-          {/* --- LOCATION / ROLE CARD --- */}
-          <Card className="md:col-span-3 lg:col-span-3">
+          <Card className="md:col-span-3 lg:col-span-3" delay={0.3}>
             <div className="bento-card-inner h-full flex flex-col">
               <p className="text-[11px] uppercase tracking-[0.16em] text-[var(--muted)] mb-4">
                 Based in
@@ -227,7 +244,7 @@ export default function Hero() {
                     Gurugram, India
                   </p>
                   <p className="text-[12px] text-[var(--muted)] mt-0.5">
-                    Open to remote collaborations worldwide
+                    Open to remote collaborations
                   </p>
                 </div>
               </div>

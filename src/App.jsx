@@ -26,7 +26,7 @@ export default function App() {
   }, [light])
 
   return (
-    <div className="relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
+    <div className="grain relative min-h-screen bg-[var(--bg)] text-[var(--text)]">
       <Navbar light={light} setLight={setLight} />
       <main>
         <Hero />
