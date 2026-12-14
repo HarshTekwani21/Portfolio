@@ -4,6 +4,13 @@ import { VscGithub } from 'react-icons/vsc'
 
 const projects = [
   {
+    id: 'ai-art-nano',
+    title: 'AI ART Nano',
+    desc: 'Kids-friendly 3-word art generator — CSV-constrained word selection, an LLM-crafted sentence, and Gemini image generation served through FastAPI with a single-file UI.',
+    tags: ['FastAPI', 'Gemini', 'LLM', 'Python'],
+    github: 'https://github.com/HarshTekwani21/ai-art-nano',
+  },
+  {
     id: 'image-moderation',
     title: 'AI Image Moderation Pipeline',
     desc: 'Production-oriented moderation system with FastAPI, async worker queues, Google Vision + Gemini checks, FAISS duplicate detection, a deterministic rule engine, and a human review workflow.',
@@ -11,25 +18,25 @@ const projects = [
     github: 'https://github.com/HarshTekwani21/Image_Moderation',
   },
   {
-    id: 'agentic-chatbots',
-    title: 'Conversational & Agentic Chatbots',
-    desc: 'Natural, context-aware conversations using LLMs and memory for human-like interactions — with speech-to-text and text-to-speech for hands-free communication.',
-    tags: ['LLMs', 'Memory', 'STT / TTS', 'Agents'],
-    github: 'https://github.com/HarshTekwani21',
-  },
-  {
-    id: 'ai-life-assistant',
-    title: 'AI Life Assistant',
-    desc: 'Context-aware agent utilizing contextual memory and task prioritization, delivering personalized recommendations through LLM reasoning pipelines.',
-    tags: ['LLM Reasoning', 'Context Memory', 'Agents'],
-    github: 'https://github.com/HarshTekwani21',
-  },
-  {
     id: 'taskbotix',
     title: 'TaskBotIX — Multi-Agent System',
     desc: 'Create and manage document-grounded AI agents with Groq and Ollama — multi-user authentication, per-user agent workspaces, and a FastAPI backend.',
     tags: ['AI Agents', 'FastAPI', 'Ollama', 'LangChain'],
     github: 'https://github.com/HarshTekwani21/TaskBotIX',
+  },
+  {
+    id: 'web-file-chatbot',
+    title: 'Web & File Chatbot',
+    desc: 'Chatbot that answers queries grounded in both live web content and uploaded documents — merging web scraping with file-based RAG for sourced, context-aware replies.',
+    tags: ['RAG', 'FastAPI', 'LangChain', 'Python'],
+    github: 'https://github.com/HarshTekwani21/Web_and_File_Chatbot',
+  },
+  {
+    id: 'chatbot-voice-rag',
+    title: 'Voice RAG Chatbot',
+    desc: 'Voice-driven retrieval chatbot — speech-to-text input, document retrieval, and text-to-speech replies for hands-free conversations over your own knowledge base.',
+    tags: ['Voice', 'RAG', 'STT / TTS', 'Python'],
+    github: 'https://github.com/HarshTekwani21/Chatbot_Voice_Rag',
   },
   {
     id: 'ocr-service',
@@ -44,6 +51,20 @@ const projects = [
     desc: 'Text-to-image studio powered by FLUX 9B and Google Nano Banana via Hugging Face Diffusers — prompt-to-artwork generation and intelligent image editing on CUDA.',
     tags: ['Diffusion', 'FLUX', 'PyTorch', 'HuggingFace'],
     github: 'https://github.com/HarshTekwani21/Diffusor_ImageArt_Genration',
+  },
+  {
+    id: 'excel-chatbot',
+    title: 'Excel Chatbot',
+    desc: 'Ask Excel sheets questions in plain English — an LLM translates natural queries into pandas operations to surface instant insights from spreadsheets.',
+    tags: ['Excel', 'Pandas', 'LLM', 'Python'],
+    github: 'https://github.com/HarshTekwani21/Excel_Based_Chatbot',
+  },
+  {
+    id: 'doc-chatbot-groq',
+    title: 'Document ChatBot — Groq × Ollama',
+    desc: 'Document Q&A chatbot combining Groq hosted inference with local Ollama models — fast cloud LLMs for heavy lifts, private on-device models for sensitive context.',
+    tags: ['Groq', 'Ollama', 'RAG', 'LangChain'],
+    github: 'https://github.com/HarshTekwani21/Document-ChatBot-using-Groq-and-Ollama',
   },
 ]
 
@@ -93,7 +114,7 @@ export default function Projects() {
               <div className="terminal-bar !bg-transparent">
                 <span className="w-2 h-2 rounded-full bg-[var(--accent)] animate-pulse-glow" />
                 <span className="mono text-[10px] tracking-[0.12em] text-[var(--muted)]">
-                  module_0{i + 1} / {p.id}.sys
+                  module_{String(i + 1).padStart(2, '0')} / {p.id}.sys
                 </span>
               </div>
 
