@@ -47,7 +47,7 @@ function useGlowTrack() {
 export default function Experience() {
   const onMove = useGlowTrack()
   return (
-    <section id="experience" className="py-20 sm:py-28 scroll-mt-20 border-t border-[var(--line)]">
+    <section id="experience" className="py-12 sm:py-16 scroll-mt-20 border-t border-[var(--line)]">
       <div className="container-x">
         <motion.div
           initial={{ opacity: 0, y: 20 }}

@@ -23,7 +23,7 @@ function useGlowTrack() {
 export default function Contact() {
   const onMove = useGlowTrack()
   return (
-    <section id="contact" className="py-24 sm:py-32 scroll-mt-20 border-t border-[var(--line)]">
+    <section id="contact" className="py-14 sm:py-20 scroll-mt-20 border-t border-[var(--line)]">
       <div className="container-x">
         <motion.div
           onMouseMove={onMove}

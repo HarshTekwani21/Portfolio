@@ -65,7 +65,7 @@ function Card({ className = '', children, delay = 0 }) {
 
 export default function Hero() {
   return (
-    <section id="home" className="relative pt-28 pb-16 sm:pt-36 sm:pb-24">
+    <section id="home" className="relative pt-24 pb-10 sm:pt-28 sm:pb-14">
       <div className="absolute inset-0 hero-ambient pointer-events-none -z-10" aria-hidden />
       <div className="absolute inset-0 subtle-grid pointer-events-none -z-10" aria-hidden />
 
