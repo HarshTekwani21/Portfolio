@@ -42,7 +42,7 @@ export default function Navbar({ light, setLight }) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] backdrop-blur-xl border-b border-[var(--line)] shadow-[0_8px_30px_rgba(0,0,0,0.18)]'
+          ? 'bg-[var(--bg)] backdrop-blur-xl border-b border-[var(--line)] shadow-[0_8px_30px_rgba(0,0,0,0.18)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >
