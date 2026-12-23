@@ -4,7 +4,7 @@ import { VscGithub } from 'react-icons/vsc'
 import { FaLinkedinIn } from 'react-icons/fa'
 
 const links = [
-  { icon: <FaLinkedinIn className="w-4 h-4" />, label: 'LinkedIn', href: 'https://linkedin.com/in/harshtekwani' },
+  { icon: <FaLinkedinIn className="w-4 h-4" />, label: 'LinkedIn', href: 'https://www.linkedin.com/in/harsh-tekwani-5ba60b23b' },
   { icon: <VscGithub className="w-4 h-4" />, label: 'GitHub', href: 'https://github.com/HarshTekwani21' },
   { icon: <HiOutlineDocumentText className="w-4 h-4" />, label: 'Resume', href: '/cv.pdf' },
 ]
