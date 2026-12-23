@@ -14,7 +14,7 @@ const items = [
   {
     kind: 'Education',
     title: 'Master of Computer Applications (MCA)',
-    issuer: '2023–2025 · CGPA 7.79 · Mathematics included',
+    issuer: 'Manav Rachna International Institute of Research and Studies · 2023–2025 · CGPA 7.79',
     detail: 'Research interests: core and applied AI — agentic systems, RAG, document AI, and LLM evaluation.',
     icon: HiOutlineAcademicCap,
   },

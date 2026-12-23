@@ -31,13 +31,13 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, margin: '-80px' }}
           transition={{ duration: 0.7, ease }}
-          className="bento-card soft-grad-bg"
+          className="bento-card"
         >
           <div className="bento-card-inner p-8 sm:p-14">
             <p className="eyebrow mb-6">Contact</p>
 
             <h2 className="font-display font-semibold tracking-[-0.03em] leading-[1.03] text-[clamp(2.25rem,6vw,4.5rem)] mb-6 max-w-3xl">
-              Let's build something together.
+              Have a role, pilot, or research problem?
             </h2>
 
             <p className="section-lead mb-10">

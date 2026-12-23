@@ -5,10 +5,10 @@ export default function Footer() {
     <footer className="border-t border-[var(--line)]">
       <div className="container-x py-8 flex flex-col sm:flex-row items-center justify-between gap-4">
         <p className="text-[13px] text-[var(--muted)]">
-          © {new Date().getFullYear()} Harsh Tekwani. All rights reserved.
+          © {new Date().getFullYear()} Harsh Tekwani · Faridabad / Gurugram, India
         </p>
         <p className="text-[13px] text-[var(--muted)]">
-          Built with React and Vite.
+          AI / ML Engineer — agentic systems, RAG, document AI.
         </p>
         <a href="#home" className="icon-btn" aria-label="Back to top">
           <HiArrowUp className="w-4 h-4" />

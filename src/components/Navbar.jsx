@@ -8,6 +8,7 @@ const links = [
   { label: 'Work', href: '#work' },
   { label: 'Experience', href: '#experience' },
   { label: 'Skills', href: '#skills' },
+  { label: 'Publications', href: '#publications' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -18,7 +19,7 @@ export default function Navbar({ light, setLight }) {
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 24)
+      setScrolled(window.scrollY > 8)
       const ids = links.map(l => l.href.slice(1)).reverse()
       let found = ''
       for (const id of ids) {
@@ -41,7 +42,7 @@ export default function Navbar({ light, setLight }) {
       transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? 'bg-[var(--bg)]/80 backdrop-blur-xl border-b border-[var(--line)]'
+          ? 'bg-[color-mix(in_srgb,var(--bg)_90%,transparent)] backdrop-blur-xl border-b border-[var(--line)] shadow-[0_8px_30px_rgba(0,0,0,0.18)]'
           : 'bg-transparent border-b border-transparent'
       }`}
     >

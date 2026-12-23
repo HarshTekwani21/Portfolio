@@ -69,7 +69,7 @@ export default function Experience() {
             target="_blank"
             className="inline-flex items-center gap-2 text-sm text-[var(--muted)] hover:text-[var(--text)] transition-colors link-underline"
           >
-            Download CV
+            Resume (PDF)
             <HiArrowUpRight className="w-3.5 h-3.5" />
           </a>
         </motion.div>
@@ -109,10 +109,6 @@ export default function Experience() {
           ))}
         </div>
 
-        <a href="/cv.pdf" target="_blank" className="btn-ghost mt-10">
-          Download full CV
-          <HiArrowUpRight className="w-4 h-4" />
-        </a>
       </div>
     </section>
   )

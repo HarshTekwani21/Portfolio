@@ -17,7 +17,7 @@ const socials = [
 
 const stats = [
   { v: '8', k: 'Client projects' },
-  { v: '16+', k: 'Open-source repos' },
+  { v: '2024', k: 'Journal publication, co-author' },
 ]
 
 const tools = [
@@ -78,19 +78,19 @@ export default function Hero() {
                 <motion.div
                   initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: 0.1, ease }}
+                  transition={{ duration: 0.5, delay: 0.05, ease }}
                   className="flex items-center gap-2 mb-6"
                 >
                   <span className="pulse-dot" />
                   <span className="text-xs text-[var(--muted-2)] tracking-wide">
-                    Open to AI engineering roles & freelance pilots
+                    Open to AI engineering roles & freelance pilots · Published co-author (2024)
                   </span>
                 </motion.div>
 
                 <motion.h1
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.15, ease }}
+                  transition={{ duration: 0.45, delay: 0.05, ease }}
                   className="font-display font-semibold tracking-[-0.035em] leading-[0.98] text-[clamp(2.8rem,7vw,5.5rem)] mb-5"
                 >
                   Harsh<br />Tekwani.
@@ -99,7 +99,7 @@ export default function Hero() {
                 <motion.p
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.25, ease }}
+                  transition={{ duration: 0.45, delay: 0.05, ease }}
                   className="font-display text-lg sm:text-xl font-medium text-[var(--muted-2)] max-w-xl mb-4"
                 >
                   AI / ML engineer building agentic systems and
@@ -109,7 +109,7 @@ export default function Hero() {
                 <motion.p
                   initial={{ opacity: 0, y: 14 }}
                   animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.7, delay: 0.35, ease }}
+                  transition={{ duration: 0.45, delay: 0.05, ease }}
                   className="text-[15px] text-[var(--muted)] leading-relaxed max-w-lg"
                 >
                   I design and ship end-to-end AI — from fine-tuning and RAG to
@@ -121,7 +121,7 @@ export default function Hero() {
               <motion.div
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.45, ease }}
+                transition={{ duration: 0.6, delay: 0.05, ease }}
                 className="flex flex-wrap items-center gap-2.5"
               >
                 <a href="#work" className="btn-primary">
