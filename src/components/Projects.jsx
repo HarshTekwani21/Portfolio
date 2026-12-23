@@ -5,6 +5,14 @@ import { VscGithub } from 'react-icons/vsc'
 
 const applied = [
   {
+    id: 'grounded-or-not',
+    title: 'Grounded or Not — Answer Checker',
+    desc: 'Deterministic checker that labels each claim in an AI answer as supported, partially supported, unsupported or contradicted by a reference document — with evidence, reasons, examples and tests. No paid API needed.',
+    tags: ['LLM Evaluation', 'Python', 'Testing'],
+    status: 'Shipped',
+    github: 'https://github.com/HarshTekwani21/groundedornot',
+  },
+  {
     id: 'image-moderation',
     title: 'AI Image Moderation Pipeline',
     desc: 'FastAPI with async worker queues, Google Vision and Gemini checks, FAISS duplicate detection, a rule engine, and a human review workflow — scalable moderation decisions with auditable trails.',

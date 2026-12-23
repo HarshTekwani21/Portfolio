@@ -83,7 +83,7 @@ export default function Hero() {
                 >
                   <span className="pulse-dot" />
                   <span className="text-xs text-[var(--muted-2)] tracking-wide">
-                    Available for new engagements
+                    Open to AI engineering roles & freelance pilots
                   </span>
                 </motion.div>
 
@@ -241,10 +241,10 @@ export default function Hero() {
                 <HiOutlineLocationMarker className="w-5 h-5 text-[var(--accent-text)] shrink-0 mt-0.5" />
                 <div>
                   <p className="font-display text-base text-[var(--text)] font-medium">
-                    Gurugram, India
+                    Faridabad · Gurugram, India
                   </p>
                   <p className="text-[12px] text-[var(--muted)] mt-0.5">
-                    Open to remote collaborations
+                    Open to Gurugram, remote & relocation
                   </p>
                 </div>
               </div>

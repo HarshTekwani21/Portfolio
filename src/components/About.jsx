@@ -31,7 +31,7 @@ const now = [
 const ease = [0.22, 1, 0.36, 1]
 
 function Counter({ end, duration = 1.4 }) {
-  const [count, setCount] = useState(0)
+  const [count, setCount] = useState(end)
   const ref = useRef(null)
   const counted = useRef(false)
 
